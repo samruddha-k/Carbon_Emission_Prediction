@@ -1,50 +1,136 @@
-Tasks that i did during Week 1 ---->
+# CO₂ Emissions Per Capita Prediction Using Machine Learning
 
+A machine learning project completed as part of the **AI/ML Virtual Internship — Shell & Edunet Foundation (AICTE)**. The project explores country-level climate and socioeconomic data to analyze CO₂ emission trends and build a regression model for estimating CO₂ emissions per capita.
 
-I Started off by importing Pandas and NumPy — my go-to libraries for handling tabular and numerical data.
-After that, I loaded an Excel file named "climate_change_download_0.xls" and focused on the "Data" sheet. At first glance, I used methods like .head(), .columns, and .info() to get a basic idea of the structure, the column names, and the types of data I was dealing with.
-While browsing the dataset, I noticed that the actual data didn’t start right from the top — there were a couple of extra header rows. So, I reloaded the file using skiprows=2 to clean that up and align the data properly.
+## Project Overview
 
-Once the structure looked right, I checked the shape of the dataset and started cleaning. I removed rows where all values were missing, since they didn’t contribute any information.To make things more readable, I renamed "Country name" to just "Country", which felt cleaner and easier to work with.
-Next, I took a closer look at the list of columns and kept only the ones that were actually useful for the kind of analysis I wanted to do.
+This project applies data analysis and machine learning techniques to study the relationship between socioeconomic indicators and CO₂ emissions per capita.
 
-I also checked for duplicates and removed any I found, just to make sure there was no redundancy in the data.
-To wrap up the cleaning, I used .isna().sum() to scan for missing values and make sure the dataset was in good shape. I double-checked that all column names were consistent and didn’t contain hidden issues like spacing or duplicates.
+The workflow covers:
+- Data collection, cleaning, and preprocessing.
+- Exploratory Data Analysis (EDA).
+- Feature selection and model development.
+- Hyperparameter tuning and model evaluation.
+- Historical trend analysis and CAGR-based projections for selected countries.
 
-Finally, I saved the cleaned version into a new Excel file called "cleaned_climate_data.xlsx" — ready to use for analysis or visualization.
+## Tech Stack
 
+| Category | Technologies |
+|---|---|
+| Programming | Python |
+| Data Processing | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Machine Learning | Scikit-learn |
+| Model | Random Forest Regressor |
+| Model Selection | RFECV, RandomizedSearchCV |
+| Environment | Jupyter Notebook |
 
-Tasks that i did during Week 2 ---->
+## Dataset
 
+The project uses country-level climate and socioeconomic data sourced from the provided climate dataset.
 
-I began by setting up my environment with the libraries I knew I’d need — NumPy and Pandas for working with the data, and Seaborn and Matplotlib for visualizations. I also brought in a stats function for checking multicollinearity later.
+- **Records:** 1,700
+- **Variables:** 18
+- **Target variable:** CO₂ emissions per capita
+- **Predictors:** Selected socioeconomic, energy, and environmental indicators.
 
-Next, I loaded a dataset named data_cleaned.csv. After loading it, I quickly checked the shape of the dataset to get a sense of how big it was. Then I looked at the data types of each column, which helped me understand what kind of operations I could perform on them.
+The dataset was inspected and prepared before being used for analysis and model training.
 
-To get an initial feel for the data, I used .head() to peek at the first few rows, and .describe() to look at some basic statistics — like the mean, standard deviation, and range — for each numerical column.
+## Project Workflow
 
-Curious about how carbon emissions have changed over time, I grouped the data by year and calculated the average CO₂ emissions per capita for each year. Then I visualized this trend using a line plot, which gave a clear picture of how the global average has shifted.
+### 1. Data Cleaning and Preprocessing
 
-I didn’t stop there — I also wanted to explore the connection between total CO₂ emissions and population size. So, I created another line plot comparing those two variables. It was interesting to see how population growth might be influencing total emissions.
+- Imported the raw Excel dataset using Pandas.
+- Inspected dataset structure, column names, data types, and missing values.
+- Handled the dataset's initial header formatting.
+- Removed empty rows and duplicate records.
+- Renamed and selected relevant columns.
+- Exported the cleaned dataset for subsequent analysis.
 
-All in all, this initial exploration helped me build a basic understanding of the dataset and guided me toward what I might want to analyze next.
+### 2. Exploratory Data Analysis
 
+Performed exploratory analysis to understand patterns in the dataset.
 
-Tasks that i did during Week 3 ---->
+- Analyzed CO₂ emissions per capita across years.
+- Examined average emission trends over time.
+- Visualized relationships between emissions, population, and other socioeconomic indicators.
+- Used line plots and descriptive statistics to understand the data.
 
+### 3. Feature Selection
 
-I started off by importing the essential libraries — Pandas and NumPy for data handling, Matplotlib for plotting, and several modules from scikit-learn to build and evaluate the machine learning model. I also used feature_selection and set a random seed to ensure reproducibility throughout the process.
+Applied **Recursive Feature Elimination with Cross-Validation (RFECV)** to identify relevant predictors.
 
-Then, I loaded my cleaned dataset (data_cleaned.csv) and did a quick check using .head() to confirm that everything was in place.
+- Started with 8 candidate features.
+- Selected 7 features through RFECV.
+- Used cross-validation to guide feature selection.
 
-Before jumping into modeling, I cleaned up one specific issue in the data — I removed rows where the country was "ARE", likely because they were outliers or not relevant to the analysis.
+### 4. Model Development and Hyperparameter Tuning
 
-Once that was done, I selected a set of feature columns that I believed would be good predictors (such as cereal yield, energy per capita, foreign direct investment, etc.), and chose CO₂ emissions per capita as the target variable.
+Developed a regression pipeline using the **Random Forest Regressor** from Scikit-learn.
 
-To evaluate model performance properly, I split the dataset into training and testing sets using train_test_split.
+Applied `RandomizedSearchCV` to explore hyperparameter combinations and tune model performance.
 
-For the model itself, I decided to go with a Random Forest Regressor, which is a solid choice for capturing non-linear patterns in data. After training the model on the training set, I made predictions on the test set and evaluated how well the model performed using R² (coefficient of determination) and Mean Squared Error (MSE).
+The recorded model configuration was:
 
-I also explored cross-validation scores to get a more robust sense of model performance and avoid overfitting.
+| Parameter | Value |
+|---|---:|
+| n_estimators | 800 |
+| max_depth | 30 |
+| min_samples_split | 5 |
+| min_samples_leaf | 2 |
 
-Toward the end, I looked at feature importances from the Random Forest model to understand which features were most influential in predicting CO₂ emissions per capita. This helped add interpretability to the model and guided potential future improvements.
+### 5. Model Evaluation
+
+Evaluated the model using an 80:20 train-test split.
+
+| Metric | Result |
+|---|---:|
+| Training records | 1,348 |
+| Testing records | 338 |
+| R² Score | 0.9858 |
+| RMSE | 0.5219 tonnes per capita |
+
+**Interpretation:** The model achieved an R² score of 0.9858 on the held-out test partition, with an RMSE of 0.5219 tonnes per capita.
+
+These results describe performance on this particular split and should not be interpreted as proof of generalization to unseen countries or future years.
+
+### 6. Historical Trend-Based Projections
+
+Used historical Compound Annual Growth Rate (CAGR) calculations to estimate potential future CO₂ emission trends for five countries:
+
+- India
+- United States
+- Pakistan
+- Russia
+- New Zealand
+
+These projections are based on historical growth patterns and assume those patterns continue. They are exploratory estimates, not validated forecasts.
+
+## Key Outcomes
+
+- Processed a dataset containing 1,700 records and 18 variables.
+- Conducted exploratory analysis of country-level CO₂ emission trends.
+- Reduced the candidate feature set from 8 to 7 using RFECV.
+- Built and tuned a Random Forest regression model.
+- Recorded a test R² score of 0.9858 and RMSE of 0.5219 tonnes per capita.
+- Generated historical CAGR-based projections for five countries.
+
+## Limitations and Future Improvements
+
+The project has several opportunities for improvement:
+
+1. **Generalization testing:** Use country-based validation, such as GroupKFold, to evaluate performance on countries not represented in training data.
+2. **Temporal validation:** Use chronological train-test splits to evaluate predictions on later years.
+3. **Feature selection:** Reassess feature selection and preprocessing decisions to ensure they are statistically and domain justified.
+4. **Forecasting:** Compare CAGR-based projections with time-series forecasting approaches.
+5. **Model comparison:** Evaluate alternative regression models, such as Linear Regression, Gradient Boosting, and XGBoost.
+
+## Repository Contents
+
+The repository contains the Jupyter notebooks used for data preprocessing, exploratory analysis, model development, and evaluation, along with the supporting project files.
+
+## Internship
+
+**AI/ML Virtual Internship — Shell & Edunet Foundation (AICTE)**
+
+This project was completed as part of the virtual AI/ML internship programme.
